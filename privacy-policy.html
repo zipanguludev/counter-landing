@@ -193,7 +193,7 @@
     <p><a href="index.html">&larr; Back to Counter home</a></p>
 </header>
 
-<p class="updated">Last updated: 21 November 2026</p>
+<p class="updated">Last updated: 30 November 2026</p>
 
 <main>
     <section>
@@ -206,7 +206,7 @@
         <p>Your counter data (counters, categories, goals, challenges, automations and logs) is stored on your device. <strong>We do not send your counter data to our servers</strong>, and we never use it for advertising.</p>
         <p><strong>Automatic backup.</strong> If Android Backup is enabled on your device (Settings &gt; Google &gt; Backup), the app relies on Android's built-in backup system to store an encrypted copy of your data in <strong>your own Google account</strong> (Google Drive). This copy resides in your account, is governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>, and <strong>we have no access to it</strong>. It is used only to restore your data when you set up a new device or reinstall the app.</p>
         <p><strong>Private counters stay on your device.</strong> Counters you protect with a PIN or biometric unlock, together with your PIN/biometric settings, are <strong>never included</strong> in the automatic cloud backup and remain only on your device.</p>
-        <p><strong>Manual backup.</strong> You can also export a full backup (including private counters) to a JSON file from Settings &gt; Backup and store it wherever you like. That file is created and handled entirely by you.</p>
+        <p><strong>Manual backup.</strong> You can also export a full backup (including private counters) to a JSON file from Settings &gt; Data and store it wherever you like. That file is created and handled entirely by you.</p>
     </section>
 
     <section>
@@ -226,6 +226,18 @@
         <p>The message travels over an encrypted connection (HTTPS) to Google Forms and is stored in a Google Sheets spreadsheet that only we can access, governed by <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. Like any web service, Google receives your device's IP address to deliver the message; we do not receive it. If you are offline, the message waits on your device and is sent automatically when the connection returns.</p>
         <p>We use these messages only to understand what to improve in the app. We keep each message only as long as we need it to evaluate it and act on it, and then delete it. Because messages are anonymous, we cannot look yours up by your identity: if you want a specific message deleted, write to us quoting its text and the approximate date you sent it.</p>
         <p><strong>Writing to us by email.</strong> If you would like a reply, the form also lets you write to us by email instead. Your email app opens with a message to <a href="mailto:counterapphelp@gmail.com">counterapphelp@gmail.com</a>, pre-filled with diagnostic information (app version, Android version, device model, language, Premium status and a random ID generated when the app was installed) that you can read and remove before sending. In that case we receive your email address and whatever you choose to send, as with any email, and we use them only to answer you.</p>
+    </section>
+
+    <section>
+        <h2>Count Together (Nearby Phones)</h2>
+        <p><strong>Count together</strong> lets several phones near each other count the same counter. It works only while a session is open: you start one from a counter, or join one from the home menu. <strong>Nothing goes through our servers or through the internet</strong>: the phones find each other and connect directly over Bluetooth, Bluetooth Low Energy and Wi-Fi, using Google Play services (Nearby Connections). Android asks you for the <strong>Nearby devices</strong> permission for this, and the app declares that it never uses it to determine your location.</p>
+        <p><strong>What devices nearby can see.</strong> While a session is open, the phone that started it announces it to the devices around it. The announcement contains the counter's name and emoji and the name you gave the phone for the session, and it can be picked up by any device within Bluetooth or Wi-Fi range, not only by phones running Counter. Choose names you are comfortable showing to people nearby. Private counters cannot be counted together.</p>
+        <p><strong>What the phones exchange.</strong> A phone can join only after you accept it on the phone that started the session, having checked that both show the same verification code. Once in, it receives the counter's name, emoji, color, unit, steps and limits, the current total, and the names of the phones in the session with how much each one counted; it sends back only its own additions and subtractions. The changes are saved in the history of the counter on the phone that started the session, labeled with the name of the phone that made them. The phones that joined do not keep a copy of the counter: they only remember the name you gave them and a key to rejoin that session.</p>
+    </section>
+
+    <section>
+        <h2>Purchases and Tips</h2>
+        <p>Premium and the optional tips (<strong>Buy me a coffee</strong>) are bought through Google Play and processed by Google under its own terms and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. <strong>We never receive your payment details</strong>: Google Play only tells the app whether a purchase is valid, so that it can remove the ads or say thank you. The app keeps a note of the tips you have given on your device only.</p>
     </section>
 
     <section>

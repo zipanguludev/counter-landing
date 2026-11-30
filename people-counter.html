@@ -21,7 +21,7 @@
 </script>
 
 <title>People Counter App for Android: Count Entries, Exits and Occupancy</title>
-<meta name="description" content="Use the Counter app for Android as a people counter and door clicker: count who comes in and who leaves, see how many are inside, get an alert at capacity and export the entries.">
+<meta name="description" content="Use the Counter app for Android as a people counter and door clicker: count entries and exits, see how many are inside, get an alert at capacity and count from several doors at once.">
 
 <link rel="canonical" href="https://counterautomate.com/people-counter.html">
 <link rel="icon" type="image/png" sizes="32x32" href="img/logo.webp">
@@ -29,14 +29,14 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="People Counter App for Android">
-<meta property="og:description" content="A people counter and door clicker for Android: entries, exits, how many are inside, and an alert at capacity.">
+<meta property="og:description" content="A people counter and door clicker for Android: entries, exits, how many are inside, an alert at capacity, and one total across several doors.">
 <meta property="og:image" content="https://counterautomate.com/img/og-image.webp">
 <meta property="og:url" content="https://counterautomate.com/people-counter.html">
 <meta property="og:site_name" content="Counter App">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="People Counter App for Android">
-<meta name="twitter:description" content="A people counter and door clicker for Android: entries, exits, how many are inside, and an alert at capacity.">
+<meta name="twitter:description" content="A people counter and door clicker for Android: entries, exits, how many are inside, an alert at capacity, and one total across several doors.">
 <meta name="twitter:image" content="https://counterautomate.com/img/og-image.webp">
 
 <script type="application/ld+json">
@@ -46,10 +46,10 @@
     {
       "@type": "TechArticle",
       "headline": "People Counter App for Android: Count Entries, Exits and Occupancy",
-      "description": "Use the Counter app for Android as a people counter and door clicker: count who comes in and who leaves, see how many are inside, get an alert at capacity and export the entries.",
+      "description": "Use the Counter app for Android as a people counter and door clicker: count entries and exits, see how many are inside, get an alert at capacity and count from several doors at once.",
       "image": "https://counterautomate.com/img/og-image.webp",
       "datePublished": "2026-11-20",
-      "dateModified": "2026-11-20",
+      "dateModified": "2026-11-30",
       "author": { "@type": "Organization", "name": "CounterAutomate", "url": "https://counterautomate.com/" },
       "publisher": { "@type": "Organization", "name": "CounterAutomate", "logo": { "@type": "ImageObject", "url": "https://counterautomate.com/img/logo.webp" } },
       "mainEntityOfPage": "https://counterautomate.com/people-counter.html"
@@ -107,12 +107,13 @@
   <ul>
     <li>The free <a href="index.html">Counter app for Android</a>.</li>
     <li>The capacity of the room, if you want an alert.</li>
+    <li>For several doors: one phone per door, with Android 13 or later.</li>
   </ul>
 
   <h2>Setup A: one counter for how many are inside</h2>
   <p>The quickest setup, for a single door.</p>
   <ol class="steps">
-    <li>Tap the <strong>+</strong> icon in the top bar of the home screen and create a counter called "Inside".</li>
+    <li>Tap the <strong>+</strong> icon in the top bar of the home screen and create a counter called "Inside". The <strong>People</strong> template at the top of the form fills in the icon and color for you.</li>
     <li>Set the <strong>minimum value</strong> to 0 and the <strong>maximum value</strong> to the capacity of the room.</li>
     <li>Tap <strong>+</strong> when someone comes in and <strong>−</strong> when someone leaves. With the counter open, the volume buttons do the same: volume up for in, volume down for out.</li>
   </ol>
@@ -126,6 +127,15 @@
     <li>Create a calculated view called "Inside" with a formula that subtracts Out from In. Formulas reference counters by ID: if In is counter 1 and Out is counter 2, the formula is <code>c1 - c2</code>.</li>
   </ol>
   <p>"In" is the number of visitors of the day, "Inside" updates on its own after every tap.</p>
+
+  <h2 id="count-together">Setup C: several doors, one total</h2>
+  <p>With more than one entrance, give every door a phone and let them <strong>count together</strong>: each door taps on its own phone and all of them see the same total, live. No internet and no account: the phones talk over Bluetooth and Wi-Fi, so they need to be fairly close, like the doors of the same venue. Every phone needs Android 13 or later.</p>
+  <ol class="steps">
+    <li>On the main phone, create the "Inside" counter of Setup A, open it, tap the <strong>⋮</strong> menu and choose <strong>Count together</strong>. Name the phone after its door, for example "North gate".</li>
+    <li>On every other phone, open Counter and choose <strong>Join a session</strong> from the home menu (<strong>⋮</strong>), then pick the session. Check that both phones show the same code and accept on the main phone.</li>
+    <li>Each door taps <strong>+</strong> for in and <strong>−</strong> for out. Every phone shows the total and how much each door counted, and every change is saved in the counter's history with the name of the door.</li>
+  </ol>
+  <p>Keep the session screen open on the main phone: closing it ends the session, and the total stays in its counter. If a phone goes out of range, what it counted is sent as soon as it reconnects. A spare phone or tablet can join and switch to <strong>Display only</strong> to show how many are inside, in big, at the entrance.</p>
 
   <h2>Start from zero every day</h2>
   <p>Add a rule on each counter, choose <strong>At a time</strong>, then <strong>Every day at</strong> with the action <strong>Reset counter</strong>. Pick an hour when the place is closed. On Android 13 and later, time rules need the exact alarm permission.</p>
