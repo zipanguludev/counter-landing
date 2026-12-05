@@ -61,8 +61,22 @@
   "url": "https://counterautomate.com/",
   "downloadUrl": "https://play.google.com/store/apps/details?id=com.zipangulu.counter",
   "screenshot": "https://counterautomate.com/img/home.webp",
-  "featureList": "Automated Events & Actions, Scheduled Automations, Calculated Counter Views, Goal Tracking, Streaks & Statistics, Count Together on Nearby Phones, Counter Templates, Home Screen Widgets, Tap Zones, NFC Tags, Webhooks, Telegram, Tasker Intents, Three Card Styles, Dark Mode, Material You, Categories, PIN & Biometric Lock, Automatic Backup",
+  "featureList": "Automated Events & Actions, Scheduled Automations, Calculated Counter Views, Goal Tracking, Streaks & Statistics, Count Together from Phones and Browsers, Counter Templates, Home Screen Widgets, Tap Zones, NFC Tags, Webhooks, Telegram, Tasker Intents, Three Card Styles, Dark Mode, Material You, Categories, PIN & Biometric Lock, Automatic Backup",
   "publisher": { "@id": "https://counterautomate.com/#organization" }
+}
+</script>
+
+<!-- JSON-LD: the app video, the same one on the Google Play listing -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "Counter: Tally & Click Counter for Android",
+  "description": "Counter in 47 seconds: NFC tags that count with a touch, rules that act on their own, counting together from the app or from any browser on your Wi-Fi, calculated views, goals, widgets, streaks and statistics.",
+  "thumbnailUrl": "https://i.ytimg.com/vi/SGH-WwqcpMQ/maxresdefault.jpg",
+  "uploadDate": "2026-12-04T10:55:40-08:00",
+  "duration": "PT47S",
+  "embedUrl": "https://www.youtube.com/embed/SGH-WwqcpMQ"
 }
 </script>
 
@@ -392,6 +406,42 @@ section { position: relative; overflow-x: clip; }
 .section-title { font-size: clamp(44px, 6vw, 84px); margin: 14px 0 16px; }
 .section-sub { font-size: 18px; color: var(--text-2); max-width: 600px; margin: 0 auto; line-height: 1.6; }
 
+/* ===== VIDEO ===== */
+/* the poster is a plain link to YouTube; the player loads only on click (see the script at the bottom) */
+.video { padding: 100px 0 0; }
+.video .section-header { margin-bottom: 48px; }
+.video-frame {
+  position: relative; max-width: 980px; margin: 0 auto;
+  aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
+  background: #05080f;
+  border: 1px solid rgba(9,172,244,0.35);
+  box-shadow: 0 40px 90px rgba(0,0,0,0.5), 0 0 70px var(--cyan-glow);
+}
+:root[data-theme="light"] .video-frame { border-color: rgba(2,132,199,0.3); box-shadow: 0 40px 90px rgba(11,18,32,0.18), 0 0 60px var(--cyan-glow); }
+.video-frame iframe, .video-poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-poster { display: block; color: #fff; text-decoration: none; cursor: pointer; }
+.video-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.video-poster:hover img { transform: scale(1.025); }
+.video-poster:focus-visible { outline: 3px solid #0cc5fd; outline-offset: -3px; }
+.video-play {
+  position: absolute; left: 28px; bottom: 26px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 22px 10px 10px; border-radius: 999px;
+  background: rgba(5,8,15,0.82); border: 1px solid rgba(9,172,244,0.55);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-weight: 700; font-size: 16px; letter-spacing: 0.02em;
+  box-shadow: 0 14px 40px rgba(0,0,0,0.4);
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.video-play i {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #09acf4, #0cc5fd); color: #05080f;
+}
+.video-play i svg { width: 18px; height: 18px; margin-left: 3px; }
+.video-play small { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; color: #9fb3c8; }
+.video-poster:hover .video-play, .video-poster:focus-visible .video-play { transform: translateY(-2px); border-color: #0cc5fd; box-shadow: 0 16px 44px rgba(9,172,244,0.3); }
+
 /* ===== FEATURE SHOWCASE ===== */
 .features { padding: 110px 0 40px; }
 .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 72px 0; border-top: 1px solid var(--border-soft); }
@@ -591,6 +641,15 @@ footer a:hover { color: var(--cyan-soft); }
 
 @media (max-width: 600px) {
   .hero h1 .hero-slogan { font-size: clamp(56px, 17vw, 84px); }
+  .video { padding-top: 80px; }
+  .video .section-header { margin-bottom: 36px; }
+  .video-frame { border-radius: var(--radius-sm); }
+  .video-play { left: 12px; bottom: 12px; gap: 9px; padding: 6px 14px 6px 6px; }
+  .video-play i { width: 34px; height: 34px; }
+  .video-play i svg { width: 14px; height: 14px; margin-left: 2px; }
+  .video-play small { font-size: 13px; color: #fff; }
+  /* on a phone the play button and the length are enough: the label stays for screen readers */
+  .video-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .highlights-grid { grid-template-columns: 1fr; }
   .stat-tile { padding: 10px 14px; min-width: 120px; }
   .stat-tile b { font-size: 26px; }
@@ -713,6 +772,26 @@ footer a:hover { color: var(--cyan-soft); }
     <span class="ticker-item">Webhooks</span><span class="ticker-item">Telegram</span><span class="ticker-item">Tasker</span><span class="ticker-item">MacroDroid</span><span class="ticker-item">Home Assistant</span><span class="ticker-item">NFC tags</span><span class="ticker-item">Widgets</span><span class="ticker-item">Tap zones</span><span class="ticker-item">Streaks</span><span class="ticker-item">Goals</span><span class="ticker-item">Calculated views</span><span class="ticker-item">Material You</span>
   </div>
 </div>
+
+<!-- VIDEO -->
+<section class="video" id="video" aria-label="Video">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="kicker">Watch the video</span>
+      <h2 class="section-title display">See it <span class="grad">in action</span></h2>
+      <p class="section-sub">Count with an NFC tag, let rules act on their own, count together from any browser, let your counters do the math. All of Counter in 47 seconds.</p>
+    </div>
+    <div class="video-frame reveal">
+      <a class="video-poster" href="https://www.youtube.com/watch?v=SGH-WwqcpMQ" target="_blank" rel="noopener" data-video="SGH-WwqcpMQ" data-title="Counter: Tally &amp; Click Counter for Android">
+        <img src="https://i.ytimg.com/vi_webp/SGH-WwqcpMQ/maxresdefault.webp" width="1280" height="720" alt="" loading="lazy">
+        <span class="video-play">
+          <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></i>
+          <span class="video-label">Watch the video</span> <small>0:47</small>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- FEATURES -->
 <section class="features" id="features" aria-label="Features">
@@ -942,7 +1021,7 @@ footer a:hover { color: var(--cyan-soft); }
     </div>
 
     <div class="highlights-grid">
-      <div class="highlight-card reveal"><div class="highlight-icon">📲</div><h3>Count together</h3><p>Several phones nearby count the same counter and see one total, live. No account, no internet: Bluetooth and Wi-Fi do the work. <a href="people-counter.html#count-together">See how</a>.</p></div>
+      <div class="highlight-card reveal"><div class="highlight-icon">📲</div><h3>Count together</h3><p>Several people count the same counter and see one total, live. Others join with the app, or scan a QR code and count from any browser on your Wi-Fi, iPhone included. <a href="people-counter.html#count-together">See how</a>.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">🚀</div><h3>A home that's not empty</h3><p>Pick what you want to count on first launch and Counter creates it for you, rule included. New counters can start from a template too.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">⚡</div><h3>Quick actions</h3><p>+3, +5, +10, −20: your own shortcuts on the detail screen and on every goal card.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">🗂️</div><h3>Categories, pins, search</h3><p>Group by category or keep a flat list. Rename, move or delete a category without losing a counter. Pin favorites, sort, search.</p></div>
@@ -971,10 +1050,10 @@ footer a:hover { color: var(--cyan-soft); }
       <div class="highlight-card reveal"><div class="highlight-icon">🚭</div><h3>Quit smoking</h3><p>Track cigarettes per day and build a quit-smoking streak with clear stats and reminders.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">✅</div><h3>Habit tracker</h3><p>Use Counter as a habit counter and habit tracker with goals, deadlines and progress charts.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">📦</div><h3>Count inventory &amp; stock</h3><p>Track inventory or stock levels and fire a webhook automatically when you hit a threshold.</p></div>
-      <div class="highlight-card reveal"><div class="highlight-icon">🏓</div><h3>Keep the score</h3><p>Tap zones for table tennis, darts, board games. Two giant buttons, no looking at the phone. Or every player counts from their own phone.</p></div>
+      <div class="highlight-card reveal"><div class="highlight-icon">🏓</div><h3>Keep the score</h3><p>Tap zones for table tennis, darts, board games. Two giant buttons, no looking at the phone. Or every player counts from their own phone, even an iPhone.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">📿</div><h3>Tasbih &amp; dhikr counter</h3><p>A digital tasbih that vibrates on every count and starts over at 33 or 100 on its own.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">🧶</div><h3>Knitting row counter</h3><p>Count rows and pattern repeats for knitting and crochet, with a note on the rows that matter.</p></div>
-      <div class="highlight-card reveal"><div class="highlight-icon">🚪</div><h3>People counter</h3><p>A door clicker for events and shops: in, out, how many are inside, an alert at capacity, and one total across every door. <a href="people-counter.html">Set it up</a>.</p></div>
+      <div class="highlight-card reveal"><div class="highlight-icon">🚪</div><h3>People counter</h3><p>A door clicker for events and shops: in, out, how many are inside, an alert at capacity, and one total across every door, from any phone. <a href="people-counter.html">Set it up</a>.</p></div>
       <div class="highlight-card reveal"><div class="highlight-icon">📊</div><h3>Log to Google Sheets</h3><p>Send every count to a spreadsheet row with a webhook, no third-party service in between. <a href="google-sheets-counter.html">Set it up</a>.</p></div>
     </div>
   </div>
@@ -1059,6 +1138,28 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
     el.style.transitionDelay = (i % 4) * 80 + 'ms';
   }
   observer.observe(el);
+});
+
+// Video: the YouTube player loads only on click, so the page stays light.
+// Without JavaScript, or with Ctrl/Cmd/Shift, the link opens the video on YouTube.
+// The same when the page isn't served over http(s), like a file opened from disk or a
+// preview of it: the browser sends YouTube no address for the page, and the embedded
+// player would only show "error 153".
+document.querySelectorAll('.video-poster').forEach(link => {
+  link.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !/^https?:$/.test(location.protocol)) return;
+    e.preventDefault();
+    const id = link.dataset.video;
+    const player = document.createElement('iframe');
+    player.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&playsinline=1';
+    player.title = link.dataset.title;
+    player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    link.replaceWith(player);
+    player.focus();
+    if (typeof gtag === 'function') { gtag('event', 'video_play', { video_id: id }); }
+  });
 });
 </script>
 
